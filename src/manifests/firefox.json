@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "Universal YouTube Ad Blocker",
+  "version": "1.0.0",
+  "description": "Blocks YouTube advertising requests, removes ad placement data and hides ad containers.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "universal-youtube-ad-blocker@extension.local",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  },
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": {
+    "default_title": "Universal YouTube Ad Blocker",
+    "default_popup": "popup/popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
+  },
+  "options_ui": { "page": "options/options.html", "open_in_tab": true },
+  "background": { "scripts": ["background/main.js"], "type": "module" },
+  "permissions": ["storage", "declarativeNetRequest", "alarms", "webRequest"],
+  "host_permissions": [
+    "*://*.youtube.com/*",
+    "*://www.youtube-nocookie.com/*",
+    "*://googleads.g.doubleclick.net/*",
+    "*://pagead2.googlesyndication.com/*",
+    "https://ublockorigin.github.io/*",
+    "https://easylist.to/*",
+    "https://easylist-downloads.adblockplus.org/*",
+    "https://filters.adtidy.org/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      { "id": "youtube_core", "enabled": true, "path": "rules/youtube_core.json" },
+      { "id": "youtube_tracking", "enabled": false, "path": "rules/youtube_tracking.json" }
+    ]
+  },
+  "content_scripts": [
+        {
+          "matches": ["*://*.youtube.com/*", "*://www.youtube-nocookie.com/*"],
+          "exclude_matches": ["*://music.youtube.com/*", "*://studio.youtube.com/*"],
+          "js": ["inject/player-response.js"],
+          "run_at": "document_start",
+          "all_frames": true,
+          "world": "MAIN"
+        },
+        {
+          "matches": ["*://*.youtube.com/*", "*://www.youtube-nocookie.com/*"],
+          "exclude_matches": ["*://music.youtube.com/*", "*://studio.youtube.com/*"],
+          "js": ["content/cosmetic.js"],
+          "run_at": "document_start",
+          "all_frames": true
+        }
+      ],
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'self'" }
+}

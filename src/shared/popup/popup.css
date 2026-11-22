@@ -1,0 +1,38 @@
+body { width: 360px; }
+
+.popup { display: flex; flex-direction: column; gap: 12px; padding: 14px; }
+
+.header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand img { width: 28px; height: 28px; border-radius: 6px; }
+.brand h1 { font-size: 14px; font-weight: 600; line-height: 1.2; }
+.brand p { font-size: 12px; }
+
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+
+.status { list-style: none; margin: 0; padding: 4px 12px; }
+.status li { display: flex; align-items: center; gap: 10px; padding: 7px 0; }
+.status li + li { border-top: 1px solid var(--border); }
+.status .name { flex: 1; }
+.status .value { color: var(--text-muted); text-align: right; }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); }
+.stat { padding: 10px 12px; }
+.stat + .stat { border-left: 1px solid var(--border); }
+.stat .value { display: block; font-size: 20px; font-weight: 600; line-height: 1.2; }
+.stat .label { display: block; margin-top: 2px; font-size: 11.5px; color: var(--text-muted); }
+
+.section-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.section-title h2 { font-size: 12.5px; font-weight: 600; }
+
+.lists { list-style: none; margin: 0; padding: 0 12px; }
+.lists li { display: flex; align-items: center; gap: 10px; padding: 9px 0; }
+.lists li + li { border-top: 1px solid var(--border); }
+.lists .info { flex: 1; min-width: 0; }
+.lists .title { display: block; font-weight: 500; }
+.lists .meta { display: block; font-size: 12px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lists .meta.error { color: var(--danger); white-space: normal; }
+
+.footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.footer .version { font-size: 12px; margin-left: auto; }
+.notice { padding: 10px 12px; color: var(--danger); }

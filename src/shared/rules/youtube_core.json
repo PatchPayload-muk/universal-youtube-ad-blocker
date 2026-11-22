@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||googleads.g.doubleclick.net^",
+      "initiatorDomains": ["youtube.com", "youtube-nocookie.com"],
+      "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "image", "ping", "media", "other"]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||pagead2.googlesyndication.com^",
+      "initiatorDomains": ["youtube.com", "youtube-nocookie.com"],
+      "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "image", "ping", "other"]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||youtube.com/pagead/",
+      "initiatorDomains": ["youtube.com", "youtube-nocookie.com"],
+      "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "image", "ping", "other"]
+    }
+  },
+  {
+    "id": 4,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||youtube.com/api/stats/ads",
+      "initiatorDomains": ["youtube.com", "youtube-nocookie.com"],
+      "resourceTypes": ["xmlhttprequest", "image", "ping", "other"]
+    }
+  }
+]
