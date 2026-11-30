@@ -1,0 +1,32 @@
+.page { max-width: 760px; margin: 0 auto; padding: 32px 20px 56px; }
+.page-header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+.page-header h1 { font-size: 20px; font-weight: 600; }
+
+section { margin-bottom: 28px; }
+section > h2 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+section > p.muted { margin-bottom: 10px; }
+
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.rows { list-style: none; margin: 0; padding: 0 14px; }
+.rows > li { padding: 11px 0; }
+.rows > li + li { border-top: 1px solid var(--border); }
+
+.row { display: flex; align-items: center; gap: 12px; }
+.row .info { flex: 1; min-width: 0; }
+.row .title { display: block; font-weight: 500; }
+.row .meta { display: block; color: var(--text-muted); font-size: 12px; overflow-wrap: anywhere; }
+.row .meta.error { color: var(--danger); }
+.row code, .code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 12px; overflow-wrap: anywhere; }
+
+details.rules { margin-top: 8px; }
+details.rules summary { cursor: pointer; color: var(--text-muted); width: fit-content; }
+details.rules ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+details.rules li { display: flex; align-items: center; gap: 10px; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 14px; }
+.banner { margin-bottom: 16px; padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+
+@media (max-width: 520px) {
+  .page { padding: 20px 14px 40px; }
+  .row { align-items: flex-start; }
+}
